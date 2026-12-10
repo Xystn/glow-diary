@@ -1,4 +1,4 @@
-const CACHE = "glow-diary-v2";
+const CACHE = "glow-diary-v3";
 const SHELL = ["./", "index.html", "style.css", "app.js", "mascot.svg", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "icon-180.png", "favicon.png"];
 
@@ -13,7 +13,7 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   e.respondWith(
-    fetch(e.request).then((res) => {
+    fetch(new URL(e.request.url).origin === location.origin ? new Request(e.request, { cache: "no-cache" }) : e.request).then((res) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
       return res;
