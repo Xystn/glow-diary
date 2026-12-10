@@ -7,6 +7,61 @@
   // ------------------------------------------------------------------
   const it = (id, name, how, optional = false) => ({ id, name, how, optional });
 
+  // Fotos oficiais dos produtos (carregadas da internet; ficam em cache depois da primeira vez)
+  const THG = "https://static.thcdn.com/productimg/300/300/";
+  const IMG = {
+    "cerave-cleanser": THG + "11798700-7905324621350320.jpg",
+    "cerave-lotion": THG + "11798696-1335324620541637.jpg",
+    "neutrogena-eye": THG + "11433782-6875319455603370.jpg",
+    "anua": THG + "17355606-7965321850100824.jpg",
+    "skin1004-oil": THG + "15391667-5425319197843685.jpg",
+    "biodance": THG + "17901997-1865339613315453.jpg",
+    "cicaplast": THG + "13938507-1255335527984675.jpg",
+    "laneige-lip": THG + "14234447-1545325096545943.jpg",
+    "hyseac": THG + "16526567-1975319959963010.jpg",
+    "effaclar-duo": THG + "11091821-1415335527893589.jpg",
+    "mixsoon": THG + "16858556-1885336084945532.jpg",
+    "ptiox": THG + "15456548-2355323826459082.jpg",
+    "olaplex": THG + "17924628-1945350235299308.jpg",
+    "kerastase-8h": THG + "16674886-1445389977384696.jpg",
+    "curlsmith": THG + "17222110-6375323570085679.jpg",
+    "genesis-bain": THG + "12432688-9295389977506127.jpg",
+    "redken": THG + "11134151-1415336304069828.jpg",
+    "aromatica": THG + "12692958-1155348403265224.jpg",
+    "gisou": THG + "13526908-4885065699542633.jpg",
+    "k18": THG + "17027689-6545259822539232.jpg",
+    "amika": THG + "17619525-1245316822131127.jpg",
+    "torriden": "https://pureseoul.co.uk/cdn/shop/files/Torriden-Dive-In-serum-50ml-for-dry-dehydrated-skin-PURESEOUL-UK-KBeauty-shop-1.png?width=300",
+    "goodal": "https://www.dodoskin.com/cdn/shop/files/50777073518179805_1053493862.jpg?width=300",
+    "belif": "https://www.dodoskin.com/cdn/shop/products/8801051476774-1.jpg?width=300",
+    "paulas-bha": "img/paulas-bha.jpg",
+    "ketrel": "img/ketrel.jpg",
+  };
+  const PHOTOS = {
+    "am-cleanse": ["cerave-cleanser"], "pm-cleanser": ["cerave-cleanser"],
+    "am-torriden": ["torriden"], "pm-torriden": ["torriden"],
+    "am-vitc": ["goodal"], "am-eye": ["neutrogena-eye"], "pm-eye": ["neutrogena-eye"],
+    "am-moist": ["belif", "anua"],
+    "pm-oil": ["skin1004-oil"], "pm-biodance": ["biodance"], "pm-cica": ["cicaplast"],
+    "pm-lip": ["laneige-lip"], "pm-spot": ["hyseac", "effaclar-duo"],
+    "pm-sand1": ["cerave-lotion"], "pm-sand2": ["cerave-lotion"], "pm-ketrel": ["ketrel"],
+    "pm-bha": ["paulas-bha"], "pm-mixsoon": ["mixsoon"], "pm-ptiox": ["ptiox"],
+    "h-olaplex": ["olaplex"], "h-amika": ["amika"], "h-k18": ["k18"], "h-8h": ["kerastase-8h"],
+    "w-curl": ["curlsmith"], "w-bain": ["genesis-bain"], "w-redken": ["redken"],
+    "w-rosemary": ["aromatica"], "w-gisou": ["gisou"],
+  };
+  const EMOJI = {
+    "am-spf": "🧴", "pm-wait": "⏳", "pm-bhawait": "⏳", "h-bun": "🎀",
+    "w-fondant": "🫧", "w-towel": "🧺", "w-paradoxx": "💜",
+  };
+  const FALLBACK = "this.parentNode.className='thumb emoji';this.parentNode.textContent='✨'";
+  const thumb = (id) => {
+    const ph = PHOTOS[id];
+    if (ph) return `<div class="thumb ${ph.length > 1 ? "two" : ""}">${ph.map((p) =>
+      `<img src="${IMG[p]}" alt="" loading="lazy" class="${IMG[p].startsWith(THG) ? "zoom" : ""}" onerror="${FALLBACK}">`).join("")}</div>`;
+    return `<div class="thumb emoji">${EMOJI[id] || "✨"}</div>`;
+  };
+
   const CLEANSE_PM = [
     it("pm-oil", "Skin1004 Centella Cleansing Oil", "Se usaste SPF ou maquilhagem. Massaja 1 min no nariz (filamentos sebáceos)."),
     it("pm-cleanser", "CeraVe Hydrating Cleanser", "Água morna, nunca quente. Secar com toques leves."),
@@ -317,6 +372,7 @@
               const k = itemKey(s, i), on = isChecked(d, k);
               return `<li class="item ${on ? "done" : ""}" data-act="check" data-k="${k}" data-sec="${s.id}" role="checkbox" aria-checked="${on}">
                 <div class="check">${CHECK_SVG}</div>
+                ${thumb(i.id)}
                 <div class="txt"><div class="name">${esc(i.name)}${i.optional ? '<span class="opt">se precisares</span>' : ""}</div>
                 <div class="how">${esc(i.how)}</div></div>
               </li>`;
