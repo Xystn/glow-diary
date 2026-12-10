@@ -425,9 +425,12 @@
           : "Muda para a Fase 2 quando a barreira estiver recuperada. O ciclo de noites começa no dia em que mudares."}</p>
       </div>
       <div class="card">
-        <h2>📲 Instalar no telemóvel</h2>
-        <p><b>iPhone (Safari):</b> botão Partilhar → "Adicionar ao ecrã principal".</p>
-        <p><b>Android (Chrome):</b> menu ⋮ → "Instalar app" ou "Adicionar ao ecrã principal".</p>
+        <h2>📲 A app</h2>
+        ${window.GlowAndroid
+          ? `<p>Para atualizar, descarrega o APK mais recente e instala por cima. Os teus checks mantêm-se.</p>
+             <p><a style="color:var(--pink);font-weight:800" href="https://github.com/Xystn/glow-diary/releases/latest/download/GlowDiary.apk">⬇️ Descarregar última versão</a></p>`
+          : `<p><b>Android:</b> instala o APK a partir de github.com/Xystn/glow-diary/releases.</p>
+             <p><b>iPhone (Safari):</b> Partilhar → "Adicionar ao ecrã principal".</p>`}
         <p class="muted">Os teus checks ficam guardados só neste telemóvel.</p>
       </div>
       <div class="card">
@@ -510,6 +513,7 @@
       save(); render(); toast(p === 2 ? "Fase 2 ativada ✨" : "De volta à Fase 1 🩹"); return;
     }
     if (act === "export") {
+      if (window.GlowAndroid) { window.GlowAndroid.share(JSON.stringify(state), `glow-diary-${keyOf(today())}.json`); return; }
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
       a.download = `glow-diary-${keyOf(today())}.json`; a.click(); return;
