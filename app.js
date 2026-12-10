@@ -34,10 +34,12 @@
     "torriden": "https://pureseoul.co.uk/cdn/shop/files/Torriden-Dive-In-serum-50ml-for-dry-dehydrated-skin-PURESEOUL-UK-KBeauty-shop-1.png?width=300",
     "goodal": "https://www.dodoskin.com/cdn/shop/files/50777073518179805_1053493862.jpg?width=300",
     "belif": "https://www.dodoskin.com/cdn/shop/products/8801051476774-1.jpg?width=300",
+    "roundlab-stick": "https://cdn.shopify.com/s/files/1/0506/2121/8972/files/4a01671d-108e-42da-895a-144bb1226035_7f84e9a0-8903-4817-b02a-7caf3c17e24a.png?width=300",
     "paulas-bha": "img/paulas-bha.jpg",
     "ketrel": "img/ketrel.jpg",
   };
   const PHOTOS = {
+    "am-spf": ["roundlab-stick"],
     "am-cleanse": ["cerave-cleanser"], "pm-cleanser": ["cerave-cleanser"],
     "am-torriden": ["torriden"], "pm-torriden": ["torriden"],
     "am-vitc": ["goodal"], "am-eye": ["neutrogena-eye"], "pm-eye": ["neutrogena-eye"],
@@ -51,14 +53,14 @@
     "w-rosemary": ["aromatica"], "w-gisou": ["gisou"],
   };
   const EMOJI = {
-    "am-spf": "🧴", "pm-wait": "⏳", "pm-bhawait": "⏳", "h-bun": "🎀",
+    "pm-wait": "⏳", "pm-bhawait": "⏳", "h-bun": "🎀",
     "w-fondant": "🫧", "w-towel": "🧺", "w-paradoxx": "💜",
   };
   const FALLBACK = "this.parentNode.className='thumb emoji';this.parentNode.textContent='✨'";
   const thumb = (id) => {
     const ph = PHOTOS[id];
     if (ph) return `<div class="thumb ${ph.length > 1 ? "two" : ""}">${ph.map((p) =>
-      `<img src="${IMG[p]}" alt="" loading="lazy" class="${IMG[p].startsWith(THG) ? "zoom" : ""}" onerror="${FALLBACK}">`).join("")}</div>`;
+      `<img src="${IMG[p]}" alt="" loading="lazy" class="${IMG[p].startsWith(THG) || p === "roundlab-stick" ? "zoom" : ""}" onerror="${FALLBACK}">`).join("")}</div>`;
     return `<div class="thumb emoji">${EMOJI[id] || "✨"}</div>`;
   };
 
@@ -76,7 +78,7 @@
       ...(phase === 2 ? [it("am-vitc", "Goodal Green Tangerine Vita C", "Depois do Torriden. Guardar no beauty fridge 🧊")] : []),
       it("am-eye", "Neutrogena Hydro Boost Eye", "Contorno de olhos, com toques leves."),
       it("am-moist", "Hidratante por zonas", "Belif Aqua Bomb na testa e nariz · Anua 100+ ou CeraVe Lotion nas bochechas."),
-      it("am-spf", "Protetor solar SPF 50", "Último passo, todos os dias, mesmo com nuvens ☁️"),
+      it("am-spf", "Round Lab Birch Juice Sun Stick SPF 50+", "Último passo, todos os dias. Passa 3–4 vezes em cada zona para ficar bem protegida ☁️"),
     ],
     pm: {
       repair: () => [
@@ -446,7 +448,7 @@
           <li>Água morna, nunca quente.</li>
           <li>Séruns com a pele <b>húmida</b> (ajuda nas linhas de desidratação).</li>
           <li>Não espremer comedões nem filamentos.</li>
-          <li><b>SPF 50 todos os dias</b>, sobretudo na Fase 2.</li>
+          <li><b>SPF todos os dias</b> (Round Lab Sun Stick), sobretudo na Fase 2. Com stick, passa várias vezes e volta a aplicar se estiveres muito tempo na rua.</li>
           <li>Pôr de parte: Cellimax Retinal Shot e BoJ Revive Eye (têm retinal, repetem o Ketrel).</li>
           <li>Laneige Cream Skin Mist durante o dia quando a pele repuxar.</li>
         </ul>
