@@ -13,13 +13,14 @@
     "cerave-cleanser": THG + "11798700-7905324621350320.jpg",
     "cerave-lotion": THG + "11798696-1335324620541637.jpg",
     "neutrogena-eye": THG + "11433782-6875319455603370.jpg",
+    "to-eye": THG + "14217460-1775328246149643.jpg",
     "anua": THG + "17355606-7965321850100824.jpg",
     "skin1004-oil": THG + "15391667-5425319197843685.jpg",
-    "biodance": THG + "17901997-1865339613315453.jpg",
     "cicaplast": THG + "13938507-1255335527984675.jpg",
     "laneige-lip": THG + "14234447-1545325096545943.jpg",
+    "ole-lip": THG + "15059167-2095330370479823.jpg",
+    "boj-sun": THG + "15443553-1855322006756168.jpg",
     "hyseac": THG + "16526567-1975319959963010.jpg",
-    "effaclar-duo": THG + "11091821-1415335527893589.jpg",
     "mixsoon": THG + "16858556-1885336084945532.jpg",
     "ptiox": THG + "15456548-2355323826459082.jpg",
     "olaplex": THG + "17924628-1945350235299308.jpg",
@@ -28,89 +29,98 @@
     "genesis-bain": THG + "12432688-9295389977506127.jpg",
     "redken": THG + "11134151-1415336304069828.jpg",
     "aromatica": THG + "12692958-1155348403265224.jpg",
-    "gisou": THG + "13526908-4885065699542633.jpg",
     "k18": THG + "17027689-6545259822539232.jpg",
     "amika": THG + "17619525-1245316822131127.jpg",
     "torriden": "https://pureseoul.co.uk/cdn/shop/files/Torriden-Dive-In-serum-50ml-for-dry-dehydrated-skin-PURESEOUL-UK-KBeauty-shop-1.png?width=300",
     "goodal": "https://www.dodoskin.com/cdn/shop/files/50777073518179805_1053493862.jpg?width=300",
     "belif": "https://www.dodoskin.com/cdn/shop/products/8801051476774-1.jpg?width=300",
+    "rice-toner": "https://cdn.shopify.com/s/files/1/0506/2121/8972/files/I_mfromRiceToner150ml-1.jpg?width=300",
     "roundlab-stick": "https://cdn.shopify.com/s/files/1/0506/2121/8972/files/4a01671d-108e-42da-895a-144bb1226035_7f84e9a0-8903-4817-b02a-7caf3c17e24a.png?width=300",
     "paulas-bha": "img/paulas-bha.jpg",
     "ketrel": "img/ketrel.jpg",
   };
+  const ZOOM = new Set(["roundlab-stick"]);
   const PHOTOS = {
-    "am-spf": ["roundlab-stick"],
-    "am-cleanse": ["cerave-cleanser"], "pm-cleanser": ["cerave-cleanser"],
-    "am-torriden": ["torriden"], "pm-torriden": ["torriden"],
-    "am-vitc": ["goodal"], "am-eye": ["neutrogena-eye"], "pm-eye": ["neutrogena-eye"],
-    "am-moist": ["belif", "anua"],
-    "pm-oil": ["skin1004-oil"], "pm-biodance": ["biodance"], "pm-cica": ["cicaplast"],
-    "pm-lip": ["laneige-lip"], "pm-spot": ["hyseac", "effaclar-duo"],
+    "am-cleanse": ["cerave-cleanser"], "pm-cleanser": ["cerave-cleanser"], "am-toner": ["rice-toner"],
+    "am-torriden": ["torriden"], "pm-torriden": ["torriden"], "am-vitc": ["goodal"],
+    "am-eye": ["neutrogena-eye"], "pm-eye": ["to-eye"], "am-moist": ["belif", "anua"],
+    "am-spf": ["boj-sun"], "am-reapply": ["roundlab-stick"], "am-lip": ["ole-lip"],
+    "pm-oil": ["skin1004-oil"], "pm-lotion": ["cerave-lotion"], "pm-cica": ["cicaplast"], "pm-cica-protect": ["cicaplast"],
+    "pm-lip": ["laneige-lip"], "pm-spot": ["hyseac"],
     "pm-sand1": ["cerave-lotion"], "pm-sand2": ["cerave-lotion"], "pm-ketrel": ["ketrel"],
     "pm-bha": ["paulas-bha"], "pm-mixsoon": ["mixsoon"], "pm-ptiox": ["ptiox"],
+    "h-rosemary": ["aromatica"], "w-rosemary": ["aromatica"],
     "h-olaplex": ["olaplex"], "h-amika": ["amika"], "h-k18": ["k18"], "h-8h": ["kerastase-8h"],
     "w-curl": ["curlsmith"], "w-bain": ["genesis-bain"], "w-redken": ["redken"],
-    "w-rosemary": ["aromatica"], "w-gisou": ["gisou"],
   };
   const EMOJI = {
     "pm-wait": "⏳", "pm-bhawait": "⏳", "h-bun": "🎀",
-    "w-fondant": "🫧", "w-towel": "🧺", "w-paradoxx": "💜",
+    "w-cedar": "🌲", "w-gloss": "✨", "w-fondant": "🫧", "w-paradoxx": "💜", "w-foam": "🌊",
+    "w-marianila": "🌿", "w-dry": "🧺",
   };
-  const FALLBACK = "this.parentNode.className='thumb emoji';this.parentNode.textContent='✨'";
+  const FALLBACK = "var p=this.parentNode;if(p){p.className='thumb emoji';p.textContent='✨'}";
   const thumb = (id) => {
     const ph = PHOTOS[id];
     if (ph) return `<div class="thumb ${ph.length > 1 ? "two" : ""}">${ph.map((p) =>
-      `<img src="${IMG[p]}" alt="" loading="lazy" class="${IMG[p].startsWith(THG) || p === "roundlab-stick" ? "zoom" : ""}" onerror="${FALLBACK}">`).join("")}</div>`;
+      `<img src="${IMG[p]}" alt="" loading="lazy" class="${IMG[p].startsWith(THG) || ZOOM.has(p) ? "zoom" : ""}" onerror="${FALLBACK}">`).join("")}</div>`;
     return `<div class="thumb emoji">${EMOJI[id] || "✨"}</div>`;
   };
 
+  // ---------------- PELE ----------------
   const CLEANSE_PM = [
-    it("pm-oil", "Skin1004 Centella Cleansing Oil", "Se usaste SPF ou maquilhagem. Massaja 1 min no nariz (filamentos sebáceos)."),
+    it("pm-oil", "Skin1004 Centella Cleansing Oil", "Pele seca, massaja 1 min (mais tempo no nariz, ajuda nos filamentos). Emulsiona com água e enxagua."),
     it("pm-cleanser", "CeraVe Hydrating Cleanser", "Água morna, nunca quente. Secar com toques leves."),
   ];
-  const LIP = it("pm-lip", "Laneige Lip Sleeping Mask", "Nos lábios, antes de dormir.");
-  const SPOT = it("pm-spot", "Borbulhas: Uriage Hyseac ou Effaclar Duo+", "Só um pouco em cima de cada borbulha.", true);
+  const LIP = it("pm-lip", "Laneige Lip Sleeping Mask", "Camada generosa nos lábios antes de dormir.");
+  const SPOT = it("pm-spot", "Uriage Hyséac SOS Paste", "Só em cima de borbulhas inflamadas. Nunca em noites de Ketrel.", true);
+  const EYE_PM = it("pm-eye", "The Ordinary Multi-Peptide Eye Serum", "Toques leves à volta dos olhos.");
 
   const SKIN = {
     am: (phase) => [
-      it("am-cleanse", "Limpeza", "Só água morna, ou CeraVe Hydrating Cleanser se estiver oleosa."),
+      it("am-cleanse", "Limpeza", "Só água morna. Usa o CeraVe Hydrating Cleanser apenas se acordares com a zona T oleosa."),
+      it("am-toner", "I'm From Rice Toner", "Algumas gotas nas mãos e pressiona na pele."),
       it("am-torriden", "Torriden Dive-in Serum", "Com a pele ainda húmida."),
-      ...(phase === 2 ? [it("am-vitc", "Goodal Green Tangerine Vita C", "Depois do Torriden. Guardar no beauty fridge 🧊")] : []),
-      it("am-eye", "Neutrogena Hydro Boost Eye", "Contorno de olhos, com toques leves."),
-      it("am-moist", "Hidratante por zonas", "Belif Aqua Bomb na testa e nariz · Anua 100+ ou CeraVe Lotion nas bochechas."),
-      it("am-spf", "Round Lab Birch Juice Sun Stick SPF 50+", "Último passo, todos os dias. Passa 3–4 vezes em cada zona para ficar bem protegida ☁️"),
+      ...(phase === 2 ? [it("am-vitc", "Goodal Green Tangerine Vita C", "2–3 gotas depois do Torriden. Guardar no beauty fridge 🧊")] : []),
+      it("am-eye", "Neutrogena Hydro Boost Eye", "Contorno de olhos, toques leves."),
+      it("am-moist", "Hidratante por zonas", "Belif Aqua Bomb na testa e nariz · Anua PDRN Cream nas bochechas."),
+      it("am-spf", "Beauty of Joseon Relief Sun SPF 50+", "Último passo. Dois dedos de produto para cara e pescoço, todos os dias ☁️"),
+      it("am-lip", "Ole Henriksen Pout Preserve", "Nos lábios durante o dia.", true),
+      it("am-reapply", "Round Lab Sun Stick (reaplicar)", "Se estiveres na rua: 3–4 passagens por zona, por cima da maquilhagem.", true),
     ],
     pm: {
       repair: () => [
         ...CLEANSE_PM,
         it("pm-torriden", "Torriden Dive-in Serum", "Com a pele húmida."),
-        it("pm-biodance", "Biodance Collagen Cream", "No rosto todo."),
-        it("pm-cica", "Cicaplast Baume B5+", "Por cima, nas bochechas e zonas secas ou irritadas."),
+        EYE_PM,
+        it("pm-lotion", "CeraVe Moisturising Lotion", "No rosto todo. As ceramidas ajudam a reconstruir a barreira."),
+        it("pm-cica", "Cicaplast Baume B5+", "Camada fina por cima, nas bochechas e zonas secas ou irritadas."),
         LIP, SPOT,
       ],
       ketrel: () => [
         ...CLEANSE_PM,
         it("pm-wait", "Esperar a pele secar completamente", "10–15 min. Pele húmida + tretinoína = mais irritação."),
+        it("pm-cica-protect", "Cicaplast nos cantos", "Um pouco nos cantos do nariz, da boca e à volta dos olhos, para os proteger."),
         it("pm-sand1", "CeraVe Moisturising Lotion (camada fina)", "Primeira camada do sandwich."),
-        it("pm-ketrel", "Ketrel 0,5 mg/g", "Uma ervilha para o rosto todo. Longe dos olhos e cantos do nariz e da boca."),
+        it("pm-ketrel", "Ketrel 0,5 mg/g", "Uma ervilha para o rosto todo, como o médico indicou. Longe dos olhos."),
         it("pm-sand2", "CeraVe Moisturising Lotion", "Segunda camada por cima."),
         LIP,
       ],
       bha: () => [
         ...CLEANSE_PM,
-        it("pm-bha", "Paula's Choice 2% BHA", "Pele seca. Só nariz, testa e mandíbula. Nada nas bochechas!"),
-        it("pm-bhawait", "Esperar 1–2 minutos", "Deixa o ácido atuar."),
-        it("pm-biodance", "Biodance Collagen Cream", "No rosto todo."),
+        it("pm-bha", "Paula's Choice 2% BHA", "Pele seca, com algodão ou dedos. Só nariz, testa, queixo e mandíbula. Nada nas bochechas!"),
+        it("pm-bhawait", "Esperar 2 minutos", "Deixa o ácido atuar."),
+        EYE_PM,
+        it("pm-lotion", "CeraVe Moisturising Lotion", "No rosto todo."),
         LIP,
       ],
       recovery: () => [
         ...CLEANSE_PM,
         it("pm-torriden", "Torriden Dive-in Serum", "Com a pele húmida."),
         it("pm-mixsoon", "Mixsoon Bean Essence", "Ajuda na textura."),
-        it("pm-ptiox", "SkinCeuticals P-Tiox", "Linhas finas."),
-        it("pm-biodance", "Biodance Collagen Cream", "No rosto todo."),
+        it("pm-ptiox", "SkinCeuticals P-TIOX", "2–3 gotas, para as linhas finas."),
+        EYE_PM,
+        it("pm-lotion", "CeraVe Moisturising Lotion", "No rosto todo."),
         it("pm-cica", "Cicaplast Baume B5+", "Só nas zonas secas.", true),
-        it("pm-eye", "Contorno de olhos", "O que estiveres a gastar."),
         LIP, SPOT,
       ],
     },
@@ -124,31 +134,49 @@
   };
   const CYCLE = ["ketrel", "bha", "recovery", "recovery"];
 
+  // ---------------- CABELO ----------------
+  const FINISH = [
+    it("w-redken", "Redken One United", "3–4 borrifadelas no cabelo encharcado: desembaraça e protege do calor."),
+    it("w-foam", "Not Your Mother's Curl Talk Foam", "Uma bola do tamanho de uma tangerina, de cabeça para baixo, e scrunch para cima. Dá definição sem pesar."),
+    it("w-rosemary", "Aromatica Rosemary Root Enhancer", "No couro cabeludo húmido, risca a risca. Massaja 1 min."),
+    it("w-marianila", "Maria Nila Head & Hair Heal Serum", "Só se o couro cabeludo descamar ou fizer comichão.", true),
+    it("w-dry", "Secar sem fricção", "Apertar com t-shirt de algodão, sem esfregar. Deixar secar ao ar ou com difusor em ar morno/frio."),
+  ];
+  const WASH_INFO = {
+    R: { label: "Lavagem Reconstrução", short: "Reconstrução + Curlsmith", note: "Com tratamento de ligações (de 14 em 14 dias) 💪" },
+    G: { label: "Lavagem Brilho", short: "Brilho + Glycolic Gloss", note: "Com laminação para fechar a cutícula (de 14 em 14 dias) ✨" },
+    N: { label: "Lavagem Normal", short: "Lavagem normal", note: null },
+  };
   const HAIR = {
     am: (wash) => [
-      it("h-olaplex", "Olaplex No. 7", "2 gotas nas pontas secas. Quando acabar → Elizavecca CER-100."),
+      ...(wash ? [] : [it("h-rosemary", "Aromatica Rosemary Root Enhancer", "No couro cabeludo, risca a risca. Massaja 1 min (estimula e ajuda na queda).")]),
+      it("h-olaplex", "Olaplex No. 7", "1–2 gotas só nas pontas secas. Quando acabar, passa para o Elizavecca CER-100."),
       ...(wash ? [] : [
-        it("h-amika", "Amika Soulstruck Dry Mask", "Se as pontas estiverem secas ou com frizz.", true),
-        it("h-k18", "K18 AirWash Dry Shampoo", "Se a raiz estiver oleosa.", true),
+        it("h-amika", "Amika Soulstruck Dry Mask", "Nas pontas, se estiverem secas ou com frizz.", true),
+        it("h-k18", "K18 AirWash Dry Shampoo", "Na raiz, se estiver oleosa.", true),
       ]),
     ],
     pm: () => [
       it("h-8h", "Kérastase 8H Magic Night Serum", "1–2 pumps no meio e pontas."),
-      it("h-bun", "Coque frouxo ou trança larga", "No topo da cabeça, com scrunchie de tecido 🎀"),
+      it("h-bun", "Coque frouxo ou trança larga", "Com scrunchie de tecido 🎀 (fronha de cetim ajuda ainda mais)."),
     ],
-    L1: () => [
+    R: () => [
       it("w-curl", "Curlsmith Bond Curl Rehab Salve", "Pré-champô no cabelo húmido (meio e pontas), 15–20 min."),
-      it("w-bain", "Kérastase Genesis Bain Hydra-Fortifiant", "Só na raiz."),
-      it("w-fondant", "Kérastase Genesis Fondant Renforçateur", "Meio e pontas. Desembaraçar com os dedos e enxaguar."),
-      it("w-redken", "Redken One United", "3–4 borrifadelas no cabelo húmido."),
-      it("w-rosemary", "Aromatica Rosemary", "Na raiz."),
-      it("w-towel", "Secar com microfibra ou t-shirt", "Apertar suavemente, nunca esfregar."),
+      it("w-cedar", "Natura Siberica White Cedar Shampoo", "Só na raiz, massajar bem. Limpeza mais profunda: tira resíduos e ajuda na descamação."),
+      it("w-fondant", "Kérastase Genesis Fondant", "Meio e pontas, desembaraçar com os dedos, 2 min e enxaguar bem."),
+      ...FINISH,
     ],
-    L2: () => [
-      it("w-bain", "Kérastase Genesis Bain Hydra-Fortifiant", "Ou Natura Siberica White Cedar se a raiz estiver oleosa."),
-      it("w-paradoxx", "We Are Paradoxx Repair 3-in-1", "Ou Kérastase Genesis Fondant. 3–5 min e enxaguar."),
-      it("w-gisou", "Gisou Honey Infused Leave-In", "Tamanho de uma ervilha, nas pontas húmidas."),
-      it("w-towel", "Secar com microfibra ou t-shirt", "Apertar suavemente, nunca esfregar."),
+    G: () => [
+      it("w-cedar", "Natura Siberica White Cedar Shampoo", "Só na raiz, massajar bem."),
+      it("w-gloss", "L'Oréal Elvive Glycolic Gloss Lamination", "No cabelo húmido e escorrido, do meio às pontas. 5 min e enxaguar."),
+      it("w-fondant", "Kérastase Genesis Fondant", "Pouca quantidade, só nas pontas. Enxaguar bem."),
+      ...FINISH,
+    ],
+    N: () => [
+      it("w-bain", "Kérastase Genesis Bain Hydra-Fortifiant", "Só na raiz, massajando com as pontas dos dedos. Duas vezes se estiver oleosa."),
+      it("w-fondant", "Kérastase Genesis Fondant", "Meio e pontas, desembaraçar com os dedos e enxaguar bem."),
+      it("w-paradoxx", "We Are Paradoxx Repair 3-in-1 (máscara)", "Em vez do Fondant, se as pontas estiverem muito secas: 5 min, só meio e pontas.", true),
+      ...FINISH,
     ],
   };
 
@@ -195,23 +223,23 @@
     return state.washDays.includes(d.getDay());
   };
 
-  // Lavagem 1 (com Curlsmith) de 15 em 15 dias; todas as outras são Lavagem 2.
+  // Uma lavagem com tratamento por semana, alternando Reconstrução (Curlsmith) e Brilho (Glycolic Gloss).
   const washType = (d) => {
     if (!isWashDay(d)) return null;
     let start = fromKey(state.startDate);
-    if (d < start) start = addDays(d, -13);
-    let lastL1 = null;
+    if (d < start) start = addDays(d, -20);
+    let lastT = null, nextKind = "R";
     for (let x = start; x <= d; x = addDays(x, 1)) {
       if (!isWashDay(x)) continue;
-      const t = lastL1 === null || diffDays(lastL1, x) >= 14 ? "L1" : "L2";
-      if (t === "L1") lastL1 = x;
+      let t = "N";
+      if (lastT === null || diffDays(lastT, x) >= 7) { t = nextKind; nextKind = t === "R" ? "G" : "R"; lastT = x; }
       if (keyOf(x) === keyOf(d)) return t;
     }
-    return "L2";
+    return "N";
   };
 
-  const nextL1 = () => {
-    for (let i = 0; i < 60; i++) { const d = addDays(today(), i); if (washType(d) === "L1") return d; }
+  const nextTreat = () => {
+    for (let i = 0; i < 60; i++) { const d = addDays(today(), i), t = washType(d); if (t && t !== "N") return [d, t]; }
     return null;
   };
 
@@ -234,8 +262,8 @@
     if (wash) {
       sections.push({
         id: "wash", cls: "wash", when: "wash", emoji: "🚿",
-        title: wash === "L1" ? "Lavagem 1 · Força & Reconstrução" : "Lavagem 2 · Hidratação & Leveza",
-        note: wash === "L1" ? "Dia do Curlsmith (de 15 em 15 dias) 💪" : null,
+        title: WASH_INFO[wash].label,
+        note: WASH_INFO[wash].note,
         items: HAIR[wash](),
       });
     }
@@ -331,7 +359,7 @@
     const chips = [
       `<span class="chip ${plan.phase === 1 ? "mint" : ""}">Fase ${plan.phase} ${plan.phase === 1 ? "· reparar" : "· ativos"}</span>`,
       `<span class="chip ${NIGHT_INFO[plan.night].chip}">${NIGHT_INFO[plan.night].emoji} ${NIGHT_INFO[plan.night].label}</span>`,
-      plan.wash ? `<span class="chip yellow">🚿 ${plan.wash === "L1" ? "Lavagem 1 + Curlsmith" : "Lavagem 2"}</span>` : `<span class="chip lilac">Sem lavagem</span>`,
+      plan.wash ? `<span class="chip yellow">🚿 ${WASH_INFO[plan.wash].short}</span>` : `<span class="chip lilac">Sem lavagem</span>`,
     ].join("");
 
     let html = `
@@ -405,7 +433,7 @@
           <div class="plan">
             <div>☀️ Pele manhã${plan.phase === 2 ? " + Vit C" : ""} · Olaplex</div>
             <div>${n.emoji} <b>${n.label}</b> · 8H Night Serum</div>
-            ${plan.wash ? `<div>🚿 <b>${plan.wash === "L1" ? "Lavagem 1 + Curlsmith" : "Lavagem 2"}</b></div>` : ""}
+            ${plan.wash ? `<div>🚿 <b>${WASH_INFO[plan.wash].short}</b></div>` : ""}
           </div>
           <div class="mini-ring">${ringSVG(p.pct, 34, 5)}</div>
         </div>`;
@@ -418,51 +446,81 @@
     $("#dateTitle").textContent = "Regras de ouro";
     view.innerHTML = `
       <div class="card">
-        <h2>💇‍♀️ Cabelo fino e quebradiço</h2>
-        <ul>
-          <li>Usar <b>doses mínimas</b> para não pesar nos fios finos.</li>
-          <li><b>Evitar calor direto</b> (prancha, secador quente).</li>
-          <li>Secar a <b>apertar suavemente</b> com toalha de microfibra ou t-shirt de algodão. Nunca esfregar.</li>
-          <li>Champô <b>só na raiz</b>; condicionador e máscaras no <b>meio e pontas</b>.</li>
-          <li>Curlsmith de <b>15 em 15 dias</b>. Nas outras lavagens fazer a Lavagem 2.</li>
-          <li>Dormir com <b>coque frouxo ou trança larga</b> e scrunchie de tecido.</li>
-        </ul>
-      </div>
-      <div class="card">
         <h2>🩹 Fases da pele</h2>
         <h3>Fase 1 · Reparar a barreira (2–4 semanas)</h3>
-        <p>Sem ativos: nada de Ketrel, BHA, Effaclar Serum, Vitamina C nem Mixsoon. Só hidratar e acalmar.</p>
-        <p class="muted">Passa à Fase 2 quando a pele já não arder, não repuxar depois de lavar e estiver menos vermelha. Fala com o médico sobre a pausa do Ketrel.</p>
-        <h3>Fase 2 · Tratar poros, comedões e textura</h3>
+        <p>Sem ativos: nada de Ketrel, BHA, vitamina C nem Mixsoon. Só limpar com suavidade, hidratar e proteger.</p>
+        <p class="muted">Passa à Fase 2 quando a pele já não arder com os produtos, não repuxar depois de lavar e estiver menos vermelha. Fala com o médico sobre a pausa do Ketrel.</p>
+        <h3>Fase 2 · Poros, comedões e textura</h3>
         <p>Ciclo de 4 noites: <b>Ketrel → BHA → Recuperação → Recuperação</b>.</p>
         <ul>
           <li><b>Nunca</b> Ketrel e BHA na mesma noite.</li>
-          <li>Ketrel com a pele <b>completamente seca</b>, método sandwich.</li>
-          <li>BHA só no nariz, testa e mandíbula. Nada nas bochechas.</li>
-          <li>Se irritar, volta uns dias à Fase 1.</li>
+          <li>Ketrel com a pele <b>completamente seca</b> e em sandwich com a CeraVe Lotion.</li>
+          <li>BHA só na zona T e na mandíbula. Nada nas bochechas.</li>
+          <li>Se a pele irritar, volta uns dias à Fase 1.</li>
         </ul>
       </div>
       <div class="card">
         <h2>✨ Dicas de pele</h2>
         <ul>
-          <li>Água morna, nunca quente.</li>
+          <li>Água morna, nunca quente. Secar com toques leves.</li>
           <li>Séruns com a pele <b>húmida</b> (ajuda nas linhas de desidratação).</li>
-          <li>Não espremer comedões nem filamentos.</li>
-          <li><b>SPF todos os dias</b> (Round Lab Sun Stick), sobretudo na Fase 2. Com stick, passa várias vezes e volta a aplicar se estiveres muito tempo na rua.</li>
-          <li>Pôr de parte: Cellimax Retinal Shot e BoJ Revive Eye (têm retinal, repetem o Ketrel).</li>
-          <li>Laneige Cream Skin Mist durante o dia quando a pele repuxar.</li>
+          <li>Não espremer comedões nem filamentos: o óleo de limpeza e o BHA tratam deles.</li>
+          <li><b>SPF todos os dias</b>, sobretudo na Fase 2: o Ketrel deixa a pele mais sensível ao sol.</li>
+          <li>Um ativo novo de cada vez. Se algo arder ou fizer borbulhas, para e volta ao básico.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>💇‍♀️ Cabelo fino, com queda e quebra</h2>
+        <ul>
+          <li><b>Pouco produto</b>: o cabelo fino pesa facilmente. Começa com menos e acrescenta se precisares.</li>
+          <li>Champô <b>só na raiz</b>, condicionador e máscaras <b>só do meio para as pontas</b>.</li>
+          <li><b>Enxaguar muito bem</b>: resíduos no couro cabeludo podem causar a descamação depois de lavar.</li>
+          <li>Desembaraçar <b>só com o condicionador posto</b>, com os dedos, das pontas para cima.</li>
+          <li>Ondas: produtos no cabelo <b>encharcado</b>, scrunch para cima e não mexer até secar.</li>
+          <li>Evitar calor direto. Se usares difusor, ar morno ou frio.</li>
+          <li>Um tratamento por semana, alternando <b>Curlsmith</b> (força) e <b>Glycolic Gloss</b> (brilho e porosidade).</li>
+          <li>Dormir com coque frouxo ou trança larga, com scrunchie de tecido.</li>
+        </ul>
+        <p class="muted">A queda costuma acompanhar mudanças de peso e de alimentação e tende a melhorar com a recuperação, mas demora meses a ver-se no cabelo. Vale a pena falares dela à equipa que te acompanha. Se a descamação não passar, mostra o couro cabeludo a um dermatologista.</p>
+      </div>
+      <div class="card">
+        <h2>📦 Postos de parte (por agora)</h2>
+        <p class="muted">Não estão na rotina porque repetem outro produto ou não ajudam neste momento. Muitos podem entrar quando o escolhido acabar.</p>
+        <h3>Pele</h3>
+        <ul>
+          <li><b>Celimax Retinal Shot, Glass Skin Retinol Night Cream, BoJ Revive Eye (retinal):</b> repetem o Ketrel e irritam junto com ele.</li>
+          <li><b>LRP Effaclar Serum:</b> repete o BHA da Paula's Choice e é mais agressivo.</li>
+          <li><b>LRP Effaclar Duo+:</b> para borbulhas basta o Hyséac SOS.</li>
+          <li><b>Byoma Foaming Rice Cleanser, Round Lab Dokdo:</b> espumas mais secantes para uma barreira frágil. A <b>LRP Toleriane</b> é a substituta quando a CeraVe acabar.</li>
+          <li><b>Biodance Collagen Cream:</b> bom creme, mas a CeraVe Lotion tem ceramidas e serve também para o Ketrel. Entra quando a CeraVe acabar.</li>
+          <li><b>Elemis SPF:</b> fica de reserva. O BoJ Relief Sun é mais hidratante.</li>
+          <li><b>Sulwhasoo, Glow Recipe Dew Drops, TO Multi-Active Essence, Skin1004 Matrixyl Ampoule:</b> repetem a hidratação do Torriden e os péptidos do P-TIOX.</li>
+          <li><b>Contornos de olhos extra</b> (Garnier, Innisfree, Tirtir, Sana, Biossance, Belif Eye Bomb): usa um de cada vez quando acabarem os escolhidos.</li>
+          <li><b>Vieve Primer, Laneige Cream Skin Mist:</b> não são rotina. O primer é para dias de maquilhagem, a mist para quando a pele repuxar.</li>
+        </ul>
+        <h3>Cabelo</h3>
+        <ul>
+          <li><b>Champôs</b> Pantene Grow, Garnier Argan, Aussie, Apivita, Gisou Honey Gloss: o Genesis Bain já trata a queda e a quebra; o Garnier e o Aussie são pesados para cabelo fino.</li>
+          <li><b>Gisou Honey Gloss Conditioner:</b> substituto do Genesis Fondant.</li>
+          <li><b>Séruns de couro cabeludo</b> Seapuri, Gliss Scalp, Elvive Anti-Hair Loss: um sérum diário (alecrim) chega; vários ao mesmo tempo irritam.</li>
+          <li><b>Óleo de rícino, OGX Coconut, OGX Argan:</b> pesados para fios finos e podem piorar a descamação.</li>
+          <li><b>L'Oréal EverPure Bond, Redken Acidic Bonding:</b> repetem o Curlsmith.</li>
+          <li><b>Garnier Argan Mask, Elizavecca CER-100 Coating:</b> repetem a máscara e o tratamento escolhidos (o óleo Elizavecca entra quando acabar o Olaplex).</li>
+          <li><b>Leave-ins e cremes</b> Briogeo Curl Charisma, Gisou Leave-In, SheaMoisture, Davines OI Milk, Dream Long Cream, Sam McKnight Balm: com o One United e a espuma não é preciso mais, e mais camadas pesam.</li>
+          <li><b>Color Wow Dream Coat, TRESemmé, Pantene Spray, Deliplus, Elvive Glass Serum:</b> para alisar com calor, que deves evitar. O One United já protege do calor.</li>
+          <li><b>Color Wow Bombshell Volumizer:</b> opcional na raiz em dias de festa, se quiseres mais volume.</li>
         </ul>
       </div>
       <div class="card">
         <h2>🧊 Beauty fridge</h2>
-        <p><b>Dentro:</b> Goodal Vita C, Neutrogena Hydro Boost Eye, Innisfree Eye Ball, Belif Aqua Bomb, Laneige Mist, Torriden.</p>
-        <p><b>Fora:</b> óleo de limpeza, cremes grossos (Cicaplast, Biodance, CeraVe, Anua), SPF, Ketrel, ácidos e limpezas.</p>
+        <p><b>Dentro:</b> Goodal Vita C, Neutrogena Hydro Boost Eye, Belif Aqua Bomb, Torriden, I'm From Rice Toner.</p>
+        <p><b>Fora:</b> óleo de limpeza, cremes grossos (Cicaplast, CeraVe, Anua), protetores solares, Ketrel, ácidos e limpezas.</p>
       </div>`;
   }
 
   function renderSettings() {
     $("#dateTitle").textContent = "Definições";
-    const nl = nextL1();
+    const nt = nextTreat();
     view.innerHTML = `
       <div class="card">
         <h2>🚿 Dias de lavar o cabelo</h2>
@@ -470,7 +528,7 @@
         <div class="daypick">
           ${[1, 2, 3, 4, 5, 6, 0].map((w) => `<button data-act="wd" data-w="${w}" class="${state.washDays.includes(w) ? "on" : ""}">${WD_SHORT[w]}</button>`).join("")}
         </div>
-        <p class="muted">Próxima Lavagem 1 com Curlsmith: <b>${nl ? prettyDate(nl) : "—"}</b></p>
+        <p class="muted">Próximo tratamento: <b>${nt ? `${WASH_INFO[nt[1]].short} · ${prettyDate(nt[0])}` : "—"}</b></p>
       </div>
       <div class="card">
         <h2>🌸 Fase da pele</h2>
