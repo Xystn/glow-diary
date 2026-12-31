@@ -1,4 +1,4 @@
-const CACHE = "glow-diary-v4";
+const CACHE = "glow-diary-v5";
 const SHELL = ["./", "index.html", "style.css", "app.js", "mascot.svg", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "icon-180.png", "favicon.png"];
 
